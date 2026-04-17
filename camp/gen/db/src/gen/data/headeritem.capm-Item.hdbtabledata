@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "HEADERITEM_CAPM_ITEM",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "headeritem.capm-Item.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "HEADER_ID",
+          "DESCRIPTION",
+          "QUANTITY",
+          "AMOUNT",
+          "CURRENCY",
+          "ITEMSTATUS"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "HEADER_ID": "header_ID",
+        "DESCRIPTION": "description",
+        "QUANTITY": "quantity",
+        "AMOUNT": "amount",
+        "CURRENCY": "currency",
+        "ITEMSTATUS": "itemStatus"
+      }
+    }
+  ]
+}

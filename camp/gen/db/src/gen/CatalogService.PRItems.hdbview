@@ -1,0 +1,10 @@
+VIEW CatalogService_PRItems AS SELECT
+  PRItem_0.ID,
+  PRItem_0.header_ID,
+  PRItem_0.fpalCode,
+  PRItem_0.fpalDesc,
+  PRItem_0.prNumber,
+  PRItem_0.itemNumber,
+  PRItem_0.materialNumber,
+  PRItem_0.quantity
+FROM headeritem_capm_PRItem AS PRItem_0

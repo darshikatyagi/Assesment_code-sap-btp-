@@ -1,0 +1,9 @@
+VIEW CatalogService_Logs AS SELECT
+  Log_0.ID,
+  Log_0.header_ID,
+  Log_0.action,
+  Log_0.userID,
+  Log_0.comments,
+  Log_0.approvalLevel,
+  Log_0."TIMESTAMP"
+FROM headeritem_capm_Log AS Log_0

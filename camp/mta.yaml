@@ -1,0 +1,102 @@
+_schema-version: 3.3.0
+ID: Header_item_CAMP
+version: 1.0.0
+description: "A simple CAP project."
+
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+
+modules:
+
+  # -------------------- SERVICE --------------------
+  - name: Header_item_CAMP-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: Header_item_CAMP-auth
+      - name: Header_item_CAMP-db
+      - name: Header_item_CAMP-destination
+
+  # -------------------- APP ROUTER --------------------
+  - name: Header_item_CAMP
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    properties:
+      TENANT_HOST_PATTERN: "^(.*)-${default-uri}"
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: Header_item_CAMP-auth
+      - name: Header_item_CAMP-destination
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+  # -------------------- DB DEPLOYER --------------------
+  - name: Header_item_CAMP-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: Header_item_CAMP-db
+
+# -------------------- RESOURCES --------------------
+
+resources:
+
+  # -------------------- AUTH --------------------
+  - name: Header_item_CAMP-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: Header_item_CAMP
+        tenant-mode: dedicated
+        oauth2-configuration:
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
+    requires:
+      - name: app-api
+
+  # -------------------- DESTINATION --------------------
+  - name: Header_item_CAMP-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # -------------------- HANA DB --------------------
+  - name: Header_item_CAMP-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared

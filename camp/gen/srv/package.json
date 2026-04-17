@@ -1,0 +1,51 @@
+{
+  "name": "Header_item_CAMP",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.15.10",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9.8.4",
+    "@sap/cds-mtxs": "^3",
+    "@sap/hana-client": "^2.28.19",
+    "@sap/xssec": "^4",
+    "axios": "^1.15.0"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "odata": {
+      "version": "v4",
+      "server": {
+        "body_parser": {
+          "limit": "100mb"
+        }
+      }
+    },
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "uaa": {
+        "kind": "xsuaa"
+      },
+      "auth": {
+        "passport": {
+          "strategy": "JWT"
+        }
+      },
+      "destinations": true
+    },
+    "hana": {
+      "deploy-format": "hdbtable"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,12 @@
+COLUMN TABLE headeritem_capm_Header (
+  createdAt TIMESTAMP,
+  createdBy NVARCHAR(255),
+  modifiedAt TIMESTAMP,
+  modifiedBy NVARCHAR(255),
+  ID NVARCHAR(10) NOT NULL,
+  vendorName NVARCHAR(50),
+  status_ID NVARCHAR(5000),
+  priority NVARCHAR(20),
+  overallComments NVARCHAR(500),
+  PRIMARY KEY(ID)
+)

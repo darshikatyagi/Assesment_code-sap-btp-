@@ -1,0 +1,12 @@
+VIEW CatalogService_Headers AS SELECT
+  Header_0.createdAt,
+  Header_0.createdBy,
+  Header_0.modifiedAt,
+  Header_0.modifiedBy,
+  Header_0.ID,
+  Header_0.vendorName,
+  Header_0.status_ID,
+  Header_0.priority,
+  Header_0.overallComments,
+  status_1.statusText AS statusDesc
+FROM (headeritem_capm_Header AS Header_0 LEFT JOIN headeritem_capm_StatusT AS status_1 ON Header_0.status_ID = status_1.ID)

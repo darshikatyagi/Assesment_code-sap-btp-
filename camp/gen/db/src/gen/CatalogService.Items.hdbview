@@ -1,0 +1,9 @@
+VIEW CatalogService_Items AS SELECT
+  Item_0.ID,
+  Item_0.header_ID,
+  Item_0.description,
+  Item_0.quantity,
+  Item_0.amount,
+  Item_0.currency,
+  Item_0.itemStatus
+FROM headeritem_capm_Item AS Item_0

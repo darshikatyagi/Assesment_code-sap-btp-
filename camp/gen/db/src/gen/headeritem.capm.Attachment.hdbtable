@@ -1,0 +1,8 @@
+COLUMN TABLE headeritem_capm_Attachment (
+  ID NVARCHAR(36) NOT NULL,
+  header_ID NVARCHAR(10),
+  fileName NVARCHAR(100),
+  mediaType NVARCHAR(500),
+  content BLOB,
+  PRIMARY KEY(ID)
+)

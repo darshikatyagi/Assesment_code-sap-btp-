@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="CatalogService" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+      <Annotation Term="Core.Links" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="Headers" EntityType="CatalogService.Headers"/>
+        <EntitySet Name="Items" EntityType="CatalogService.Items"/>
+        <EntitySet Name="PRItems" EntityType="CatalogService.PRItems"/>
+        <EntitySet Name="Logs" EntityType="CatalogService.Logs"/>
+        <EntitySet Name="StatusT" EntityType="CatalogService.StatusT"/>
+        <EntitySet Name="DescriptionVH" EntityType="CatalogService.DescriptionVH"/>
+        <EntitySet Name="Vendors" EntityType="CatalogService.Vendors"/>
+        <EntitySet Name="Attachments" EntityType="CatalogService.Attachments"/>
+        <FunctionImport Name="submitHeader" ReturnType="Edm.String" m:HttpMethod="POST">
+          <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+        </FunctionImport>
+        <FunctionImport Name="saveHeader" ReturnType="Edm.String" m:HttpMethod="POST">
+          <Parameter Name="payload" Type="CatalogService.HeaderPayload" Mode="In" Nullable="true"/>
+        </FunctionImport>
+        <FunctionImport Name="triggerWorkflow" ReturnType="Edm.String" m:HttpMethod="POST">
+          <Parameter Name="payload" Type="CatalogService.WorkflowPayload" Mode="In" Nullable="true"/>
+        </FunctionImport>
+        <AssociationSet Name="Headers_status" Association="CatalogService.Headers_status">
+          <End Role="Headers" EntitySet="Headers"/>
+          <End Role="StatusT" EntitySet="StatusT"/>
+        </AssociationSet>
+        <AssociationSet Name="Items_header" Association="CatalogService.Items_header">
+          <End Role="Items" EntitySet="Items"/>
+          <End Role="Headers" EntitySet="Headers"/>
+        </AssociationSet>
+        <AssociationSet Name="PRItems_header" Association="CatalogService.PRItems_header">
+          <End Role="PRItems" EntitySet="PRItems"/>
+          <End Role="Headers" EntitySet="Headers"/>
+        </AssociationSet>
+        <AssociationSet Name="Logs_header" Association="CatalogService.Logs_header">
+          <End Role="Logs" EntitySet="Logs"/>
+          <End Role="Headers" EntitySet="Headers"/>
+        </AssociationSet>
+        <AssociationSet Name="Vendors_header" Association="CatalogService.Vendors_header">
+          <End Role="Vendors" EntitySet="Vendors"/>
+          <End Role="Headers" EntitySet="Headers"/>
+        </AssociationSet>
+        <AssociationSet Name="Attachments_header" Association="CatalogService.Attachments_header">
+          <End Role="Attachments" EntitySet="Attachments"/>
+          <End Role="Headers" EntitySet="Headers"/>
+        </AssociationSet>
+      </EntityContainer>
+      <EntityType Name="Headers">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="vendorName" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="status" Relationship="CatalogService.Headers_status" FromRole="Headers" ToRole="StatusT"/>
+        <Property Name="status_ID" Type="Edm.String"/>
+        <Property Name="priority" Type="Edm.String" MaxLength="20"/>
+        <Property Name="overallComments" Type="Edm.String" MaxLength="500"/>
+        <NavigationProperty Name="items" Relationship="CatalogService.Items_header" FromRole="Headers" ToRole="Items"/>
+        <NavigationProperty Name="logs" Relationship="CatalogService.Logs_header" FromRole="Headers" ToRole="Logs"/>
+        <NavigationProperty Name="vendor" Relationship="CatalogService.Vendors_header" FromRole="Headers" ToRole="Vendors"/>
+        <NavigationProperty Name="attachments" Relationship="CatalogService.Attachments_header" FromRole="Headers" ToRole="Attachments"/>
+        <NavigationProperty Name="prItems" Relationship="CatalogService.PRItems_header" FromRole="Headers" ToRole="PRItems"/>
+        <Property Name="statusDesc" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Items">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="header" Relationship="CatalogService.Items_header" FromRole="Items" ToRole="Headers"/>
+        <Property Name="header_ID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="description" Type="Edm.String" MaxLength="200"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="amount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="currency" Type="Edm.String" MaxLength="10"/>
+        <Property Name="itemStatus" Type="Edm.String" MaxLength="20"/>
+      </EntityType>
+      <EntityType Name="PRItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="header" Relationship="CatalogService.PRItems_header" FromRole="PRItems" ToRole="Headers"/>
+        <Property Name="header_ID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="fpalCode" Type="Edm.Int32"/>
+        <Property Name="fpalDesc" Type="Edm.String" MaxLength="200"/>
+        <Property Name="prNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="itemNumber" Type="Edm.String" MaxLength="10"/>
+        <Property Name="materialNumber" Type="Edm.String" MaxLength="50"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="Logs">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="header" Relationship="CatalogService.Logs_header" FromRole="Logs" ToRole="Headers"/>
+        <Property Name="header_ID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="action" Type="Edm.String" MaxLength="30"/>
+        <Property Name="userID" Type="Edm.String" MaxLength="100"/>
+        <Property Name="comments" Type="Edm.String" MaxLength="500"/>
+        <Property Name="approvalLevel" Type="Edm.String" MaxLength="20"/>
+        <Property Name="timestamp" Type="Edm.DateTimeOffset" Precision="7"/>
+      </EntityType>
+      <EntityType Name="StatusT">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.String" Nullable="false"/>
+        <Property Name="statusText" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DescriptionVH">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="code" Type="Edm.String" MaxLength="50" Nullable="false"/>
+        <Property Name="text" Type="Edm.String" MaxLength="100"/>
+      </EntityType>
+      <EntityType Name="Vendors">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="header" Relationship="CatalogService.Vendors_header" FromRole="Vendors" ToRole="Headers"/>
+        <Property Name="header_ID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="vendorAddress" Type="Edm.String" MaxLength="200"/>
+        <Property Name="contactNumber" Type="Edm.String" MaxLength="20"/>
+        <Property Name="supplierType" Type="Edm.String" MaxLength="20"/>
+        <Property Name="country" Type="Edm.String" MaxLength="50"/>
+      </EntityType>
+      <EntityType Name="Attachments">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <NavigationProperty Name="header" Relationship="CatalogService.Attachments_header" FromRole="Attachments" ToRole="Headers"/>
+        <Property Name="header_ID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="fileName" Type="Edm.String" MaxLength="100"/>
+        <Property Name="mediaType" Type="Edm.String" MaxLength="500"/>
+        <Property Name="content" Type="Edm.Binary"/>
+      </EntityType>
+      <ComplexType Name="HeaderPayload">
+        <Property Name="data" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="WorkflowPayload">
+        <Property Name="ID" Type="Edm.String"/>
+        <Property Name="comments" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+      </ComplexType>
+      <Association Name="Headers_status">
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="*"/>
+        <End Role="StatusT" Type="CatalogService.StatusT" Multiplicity="0..1"/>
+        <ReferentialConstraint>
+          <Principal Role="StatusT">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="Headers">
+            <PropertyRef Name="status_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Items_header">
+        <End Role="Items" Type="CatalogService.Items" Multiplicity="*"/>
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="0..1">
+          <OnDelete Action="Cascade"/>
+        </End>
+        <ReferentialConstraint>
+          <Principal Role="Headers">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="Items">
+            <PropertyRef Name="header_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="PRItems_header">
+        <End Role="PRItems" Type="CatalogService.PRItems" Multiplicity="*"/>
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="0..1">
+          <OnDelete Action="Cascade"/>
+        </End>
+        <ReferentialConstraint>
+          <Principal Role="Headers">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="PRItems">
+            <PropertyRef Name="header_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Logs_header">
+        <End Role="Logs" Type="CatalogService.Logs" Multiplicity="*"/>
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="0..1"/>
+        <ReferentialConstraint>
+          <Principal Role="Headers">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="Logs">
+            <PropertyRef Name="header_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Vendors_header">
+        <End Role="Vendors" Type="CatalogService.Vendors" Multiplicity="0..1"/>
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="0..1">
+          <OnDelete Action="Cascade"/>
+        </End>
+        <ReferentialConstraint>
+          <Principal Role="Headers">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="Vendors">
+            <PropertyRef Name="header_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Attachments_header">
+        <End Role="Attachments" Type="CatalogService.Attachments" Multiplicity="*"/>
+        <End Role="Headers" Type="CatalogService.Headers" Multiplicity="0..1">
+          <OnDelete Action="Cascade"/>
+        </End>
+        <ReferentialConstraint>
+          <Principal Role="Headers">
+            <PropertyRef Name="ID"/>
+          </Principal>
+          <Dependent Role="Attachments">
+            <PropertyRef Name="header_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Annotations Target="CatalogService.Headers" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="UI.CreateHidden" Bool="false"/>
+        <Annotation Term="UI.UpdateHidden" Bool="false"/>
+        <Annotation Term="UI.DeleteHidden" Bool="false"/>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ID"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="vendorName"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="statusDesc"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.EntityContainer/Headers" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="true"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.CreateHidden" Bool="false"/>
+        <Annotation Term="UI.UpdateHidden" Bool="false"/>
+        <Annotation Term="UI.DeleteHidden" Bool="false"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Headers/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Headers/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Immutable" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Headers/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Headers/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="UI.HiddenFilter" Bool="true"/>
+        <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+        <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Items/ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Items/description" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="DescriptionVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="description"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="text"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Description"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="CatalogService.PRItems/ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Logs/ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DescriptionVH/code" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Common.Text" Path="text"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Vendors/ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Attachments/ID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

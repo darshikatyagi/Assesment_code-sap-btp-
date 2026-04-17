@@ -1,0 +1,10 @@
+COLUMN TABLE headeritem_capm_Log (
+  ID NVARCHAR(36) NOT NULL,
+  header_ID NVARCHAR(10),
+  action NVARCHAR(30),
+  userID NVARCHAR(100),
+  comments NVARCHAR(500),
+  approvalLevel NVARCHAR(20),
+  "TIMESTAMP" TIMESTAMP,
+  PRIMARY KEY(ID)
+)

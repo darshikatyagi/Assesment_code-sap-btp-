@@ -1,0 +1,10 @@
+COLUMN TABLE headeritem_capm_Item (
+  ID NVARCHAR(36) NOT NULL,
+  header_ID NVARCHAR(10),
+  description NVARCHAR(200),
+  quantity INTEGER,
+  amount DECIMAL(10, 2),
+  currency NVARCHAR(10),
+  itemStatus NVARCHAR(20),
+  PRIMARY KEY(ID)
+)

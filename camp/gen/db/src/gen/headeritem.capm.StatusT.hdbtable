@@ -1,0 +1,5 @@
+COLUMN TABLE headeritem_capm_StatusT (
+  ID NVARCHAR(5000) NOT NULL,
+  statusText NVARCHAR(5000),
+  PRIMARY KEY(ID)
+)

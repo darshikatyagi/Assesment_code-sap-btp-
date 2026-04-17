@@ -1,0 +1,9 @@
+COLUMN TABLE headeritem_capm_Vendor (
+  ID NVARCHAR(36) NOT NULL,
+  header_ID NVARCHAR(10),
+  vendorAddress NVARCHAR(200),
+  contactNumber NVARCHAR(20),
+  supplierType NVARCHAR(20),
+  country NVARCHAR(50),
+  PRIMARY KEY(ID)
+)

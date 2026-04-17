@@ -1,0 +1,4 @@
+VIEW CatalogService_DescriptionVH AS SELECT
+  DescriptionVH_0.code,
+  DescriptionVH_0."TEXT"
+FROM headeritem_capm_DescriptionVH AS DescriptionVH_0

@@ -1,0 +1,4 @@
+VIEW CatalogService_StatusT AS SELECT
+  StatusT_0.ID,
+  StatusT_0.statusText
+FROM headeritem_capm_StatusT AS StatusT_0

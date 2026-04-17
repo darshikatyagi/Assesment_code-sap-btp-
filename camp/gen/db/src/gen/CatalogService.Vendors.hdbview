@@ -1,0 +1,8 @@
+VIEW CatalogService_Vendors AS SELECT
+  Vendor_0.ID,
+  Vendor_0.header_ID,
+  Vendor_0.vendorAddress,
+  Vendor_0.contactNumber,
+  Vendor_0.supplierType,
+  Vendor_0.country
+FROM headeritem_capm_Vendor AS Vendor_0

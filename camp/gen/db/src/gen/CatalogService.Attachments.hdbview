@@ -1,0 +1,7 @@
+VIEW CatalogService_Attachments AS SELECT
+  Attachment_0.ID,
+  Attachment_0.header_ID,
+  Attachment_0.fileName,
+  Attachment_0.mediaType,
+  Attachment_0.content
+FROM headeritem_capm_Attachment AS Attachment_0

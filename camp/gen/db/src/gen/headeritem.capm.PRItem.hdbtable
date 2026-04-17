@@ -1,0 +1,11 @@
+COLUMN TABLE headeritem_capm_PRItem (
+  ID NVARCHAR(36) NOT NULL,
+  header_ID NVARCHAR(10),
+  fpalCode INTEGER,
+  fpalDesc NVARCHAR(200),
+  prNumber NVARCHAR(10),
+  itemNumber NVARCHAR(10),
+  materialNumber NVARCHAR(50),
+  quantity INTEGER,
+  PRIMARY KEY(ID)
+)

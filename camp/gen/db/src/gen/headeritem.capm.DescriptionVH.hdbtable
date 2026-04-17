@@ -1,0 +1,5 @@
+COLUMN TABLE headeritem_capm_DescriptionVH (
+  code NVARCHAR(50) NOT NULL,
+  "TEXT" NVARCHAR(100),
+  PRIMARY KEY(code)
+)
